@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import useState from "react";
+import useTicTacToe from "./hooks/useTicTacToe.js";
 
 function App() {
+  const { board, handleClick, calcWinner, getStatus, reset } = useTicTacToe();
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="game">
+      
+      <div className="status">{getStatus()}</div>
+      
+      <button className="reset-button" onClick={reset}>
+        Reset
+      </button>
+      
+      <div className="board">
+        {board.map((_,index) => {
+          return (
+            <button className="cell" key={index} onClick={()=>handleClick(index)}>
+              {board[index]}
+            </button>
+          );
+        })}
+      
+      </div>
     </div>
   );
 }
